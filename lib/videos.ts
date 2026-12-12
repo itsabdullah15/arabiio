@@ -17,3 +17,6 @@ export const testimonialVideo = videos.find((v) => v.id === "50Z9p5U1yvY")!;
 
 export const showcase = ["NcP6EdCQm1s", "654KuKuYQ-s", "3njkD-x9wlo", "BzMDEEsJ2n8", "2UVoTc-VNPQ"].map((id) => videos.find((v) => v.id === id)!);
 
+
+// YouTube id of the About page film. Leave null to show the placeholder until the video is ready.
+export const aboutVideoId: string | null = null;

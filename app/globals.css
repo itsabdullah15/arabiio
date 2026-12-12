@@ -98,7 +98,7 @@ html[dir="rtl"] * { letter-spacing: 0 !important; }
 /* Client logos: two rows, one running left, one running right. Pauses on hover. */
 @keyframes clients-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @keyframes clients-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
-.clients-track { animation: clients-left 45s linear infinite; }
+.clients-track { animation: clients-left 60s linear infinite; }
 .clients-track.is-reverse { animation-name: clients-right; }
 .clients-mask { -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); }
 .clients-mask:hover .clients-track { animation-play-state: paused; }

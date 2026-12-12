@@ -130,10 +130,7 @@ export default function ServiceCarousel({ items, prev, next, drag: dragLabel }: 
         ))}
       </div>
 
-      <div className="mx-auto mt-8 flex max-w-6xl items-center gap-6 px-6">
-        <div className="h-0.5 flex-1 bg-line" aria-hidden>
-          <div className="h-full origin-left bg-ink transition-transform duration-200 rtl:origin-right" style={{ transform: `scaleX(${0.12 + progress * 0.88})` }} />
-        </div>
+      <div className="mx-auto mt-8 flex max-w-6xl items-center justify-end gap-6 px-6">
         <p dir="ltr" className="text-sm font-bold tabular-nums">
           {String(Math.round(progress * (items.length - 1)) + 1).padStart(2, "0")}
           <span className="text-neutral-400"> / {String(items.length).padStart(2, "0")}</span>

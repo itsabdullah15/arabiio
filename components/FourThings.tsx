@@ -84,7 +84,7 @@ export default function FourThings({ title, cards }: { title: string; cards: Car
       cur += (t - cur) * 0.25;
       if (Math.abs(t - cur) < 0.0005) cur = t;
       r.style.transform = `translate3d(${x0 + (x1 - x0) * cur}px,0,0)`;
-      if (bar.current) bar.current.style.transform = `scaleX(${0.04 + 0.96 * cur})`;
+      if (bar.current) bar.current.style.transform = `scaleX(${cur})`;
       const vw = document.documentElement.clientWidth;
       let best = 0, bd = 1e9;
       Array.from(r.children).forEach((el, k) => {
@@ -136,8 +136,8 @@ export default function FourThings({ title, cards }: { title: string; cards: Car
               );
             })}
           </div>
-          <div aria-hidden className="mx-auto mt-8 h-1 w-[min(72rem,calc(100%-3rem))] rounded-full bg-white/10">
-            <div ref={bar} className="h-full origin-left rounded-full bg-accent rtl:origin-right" style={{ transform: "scaleX(.04)" }} />
+          <div aria-hidden className="absolute inset-x-0 bottom-0 h-1 bg-white/10">
+            <div ref={bar} className="h-full origin-left bg-accent rtl:origin-right" style={{ transform: "scaleX(0)" }} />
           </div>
         </div>
       </div>

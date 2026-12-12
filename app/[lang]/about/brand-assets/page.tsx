@@ -13,10 +13,10 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 }
 
 const colours = [
-  { hex: "#f84c44", rgb: "248, 76, 68", swatch: "bg-red", text: "text-white", share: 10 },
+  { hex: "#f84c44", rgb: "248, 76, 68", swatch: "bg-red", text: "text-white", share: 20 },
   { hex: "#fdc13a", rgb: "253, 193, 58", swatch: "bg-accent", text: "text-ink", share: 20 },
-  { hex: "#182433", rgb: "24, 36, 51", swatch: "bg-ink", text: "text-white", share: 45 },
-  { hex: "#f4f1ea", rgb: "244, 241, 234", swatch: "bg-sand", text: "text-ink", share: 25 },
+  { hex: "#182433", rgb: "24, 36, 51", swatch: "bg-ink", text: "text-white", share: 40 },
+  { hex: "#f4f1ea", rgb: "244, 241, 234", swatch: "bg-sand", text: "text-ink", share: 20 },
 ];
 
 const logos = [

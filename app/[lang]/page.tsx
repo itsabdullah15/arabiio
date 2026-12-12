@@ -14,8 +14,10 @@ import KindWords from "@/components/KindWords";
 import PinSection from "@/components/PinSection";
 import HeroFooter from "@/components/HeroFooter";
 import Reveal from "@/components/Reveal";
-import { CaseCard, ComingSoon, PostCard, WorkTile } from "@/components/cards";
+import { CaseCard, ComingSoon, WorkTile } from "@/components/cards";
 import { Button, SectionTitle } from "@/components/ui";
+import BlogPreview from "@/components/BlogPreview";
+import { fmtDate, readMinutes } from "@/lib/blog";
 import { showBlog } from "@/lib/flags";
 import { getLocale, isLocale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
@@ -29,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 }
 
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
-  const { d, l } = await getLocale(params);
+  const { lang, d, l } = await getLocale(params);
   const h = d.home;
   const label = (slug: string) => d.work.categories.find((c) => c.slug === slug)?.label;
 
@@ -159,23 +161,24 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         <div className="mt-14"><Button href={l("/case-studies")}>{d.common.seeAllCaseStudies}</Button></div>
       </section>
 
-      <section className="bg-sand py-28">
+      <section className="bg-white py-28">
         <div className="mx-auto max-w-6xl px-6">
           <Reveal>
-            <SectionTitle>{h.blogTitle}</SectionTitle>
+            <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
+              <h2 className="text-5xl font-semibold leading-[1.05] tracking-tight sm:text-7xl">{h.blogTitle}</h2>
+              {showBlog && <Button href={l("/blog")} variant="light">{d.common.seeAllArticles}</Button>}
+            </div>
           </Reveal>
           {showBlog ? (
-            <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-3">
-              {d.blog.posts.map((p, i) => (
-                <Reveal key={p.slug} delay={i * 100}>
-                  <PostCard href={l(`/blog/${p.slug}`)} title={p.title} date={p.date} excerpt={p.excerpt} cover={`/blog/${p.slug}.svg`} cta={d.common.readArticle} />
-                </Reveal>
-              ))}
-            </div>
+            <Reveal>
+              <BlogPreview
+                cta={d.common.readArticle}
+                items={d.blog.posts.map((p) => ({ slug: p.slug, title: p.title, excerpt: p.excerpt, tag: p.tag, href: l(`/blog/${p.slug}`), date: fmtDate(p.date, lang), meta: `${readMinutes(p, lang)} ${d.blog.minRead}` }))}
+              />
+            </Reveal>
           ) : (
             <ComingSoon what={d.nav.blog} label={d.common.comingSoon} />
           )}
-          {showBlog && <div className="mt-14"><Button href={l("/blog")} variant="light">{d.common.seeAllArticles}</Button></div>}
         </div>
       </section>
 
