@@ -47,19 +47,24 @@ export function CaseCard({ href, title, client, summary }: { href: string; title
   );
 }
 
-export function PostCard({ href, title, date, excerpt, cta, cover }: { href: string; title: string; date: string; excerpt: string; cta: string; cover?: string }) {
+export function PostCard({ href, title, date, excerpt, cta, cover, tag, meta, large }: { href: string; title: string; date: string; excerpt: string; cta: string; cover?: string; tag?: string; meta?: string; large?: boolean }) {
   return (
-    <Link href={href} className="group block">
+    <Link href={href} className={`group ${large ? "grid items-center gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-14" : "block"}`}>
       {cover && (
-        <div className="mb-5 aspect-[16/10] overflow-hidden bg-sand">
+        <div className={`overflow-hidden bg-sand ${large ? "aspect-[16/10]" : "mb-5 aspect-[16/10]"}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={cover} alt="" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+          <img src={cover} alt="" loading={large ? "eager" : "lazy"} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
         </div>
       )}
-      <p className="text-sm font-semibold text-red-text">{date}</p>
-      <h3 className="mt-2 text-2xl font-semibold leading-snug group-hover:underline">{title}</h3>
-      <p className="mt-3 text-neutral-600">{excerpt}</p>
-      <span className="mt-4 inline-block text-sm font-bold uppercase">{cta} <Arrow /></span>
+      <div>
+        <p className="flex flex-wrap items-center gap-x-3 text-sm font-semibold">
+          {tag && <span className="bg-red px-2.5 py-1 text-xs font-bold uppercase text-white">{tag}</span>}
+          <span className="text-neutral-500">{date}{meta ? ` · ${meta}` : ""}</span>
+        </p>
+        <h3 className={`mt-4 font-semibold leading-tight underline decoration-transparent decoration-2 underline-offset-4 transition-colors group-hover:decoration-red ${large ? "text-4xl sm:text-5xl" : "text-2xl"}`}>{title}</h3>
+        <p className={`mt-4 text-neutral-600 ${large ? "text-lg" : ""}`}>{excerpt}</p>
+        <span className="mt-6 inline-flex items-center gap-2 text-sm font-bold uppercase">{cta} <span className="transition-transform duration-300 group-hover:translate-x-1.5 rtl:group-hover:-translate-x-1.5"><Arrow /></span></span>
+      </div>
     </Link>
   );
 }
