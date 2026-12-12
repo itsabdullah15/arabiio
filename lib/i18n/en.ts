@@ -206,6 +206,10 @@ const en = {
     eyebrow: "About us",
     title: "We are a content factory.",
     meetTeam: "Meet the team",
+    clientsTitle: "Brands Arabiio has worked with",
+    clientsNote: "Point at a logo.",
+    soundOn: "Sound on",
+    soundOff: "Sound off",
   },
   brand: {
     eyebrow: "About us",

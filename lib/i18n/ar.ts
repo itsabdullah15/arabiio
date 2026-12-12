@@ -208,6 +208,10 @@ const ar: Dict = {
     eyebrow: "من نحن",
     title: "نحن مصنع محتوى.",
     meetTeam: "تعرّف على الفريق",
+    clientsTitle: "علامات عملت معها عربيو",
+    clientsNote: "مرّر المؤشر على أي شعار.",
+    soundOn: "الصوت يعمل",
+    soundOff: "الصوت متوقف",
   },
   brand: {
     eyebrow: "من نحن",

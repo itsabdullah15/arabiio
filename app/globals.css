@@ -48,6 +48,21 @@ h1, h2, h3 {
 .mq-mask:hover .mq { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .mq { animation: none; } }
 [dir="rtl"] .band-outline-light { -webkit-text-stroke: 0; color: rgba(255,255,255,.35); }
+.cw-tile { --rx: 0deg; --ry: 0deg; perspective: 700px; }
+.cw-face { transform: rotateX(var(--rx)) rotateY(var(--ry)); transform-style: preserve-3d; }
+.cw-face::before { content: ""; position: absolute; inset: 0; background: var(--accent); transform: translateY(101%); transition: transform .5s cubic-bezier(.7,0,.2,1); }
+.cw-logo { position: relative; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.cw-name { transform: translateY(120%); opacity: 0; transition: transform .45s cubic-bezier(.2,.7,.2,1), opacity .3s; }
+@media (hover: hover) {
+  .cw-tile:hover { z-index: 2; }
+  .cw-tile:hover .cw-face { box-shadow: 0 30px 50px -20px rgba(0,0,0,.6); transform: translateY(-8px) scale(1.06) rotateX(var(--rx)) rotateY(var(--ry)); }
+  .cw-tile:hover .cw-face::before { transform: none; }
+  .cw-tile:hover .cw-logo { transform: translateY(-8px) scale(1.14) rotate(-3deg); }
+  .cw-tile:hover .cw-name { transform: none; opacity: 1; }
+  .cw-grid:hover .cw-tile:not(:hover) .cw-face { opacity: .45; transform: scale(.97); }
+}
+.cw-face { transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .4s, opacity .4s; }
+@media (prefers-reduced-motion: reduce) { .cw-face, .cw-logo, .cw-name, .cw-face::before { transition: none; } }
 .sec-row { position: relative; overflow: hidden; }
 .sec-row::before { content: ""; position: absolute; inset: 0; background: var(--accent); transform: scaleY(0); transform-origin: bottom; transition: transform .5s cubic-bezier(.7,0,.2,1); }
 .sec-row:hover::before { transform: scaleY(1); }
