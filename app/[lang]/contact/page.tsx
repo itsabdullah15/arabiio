@@ -24,12 +24,24 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
   ];
   return (
     <div className="overflow-hidden bg-ink text-white">
-      <div aria-hidden dir="ltr" className="overflow-hidden pt-8 sm:pt-12">
-        <div className="marquee-track flex w-max items-center gap-10 whitespace-nowrap">
+      <div aria-hidden dir="ltr" className="mq-mask overflow-hidden pt-8 sm:pt-12">
+        <div className="mq flex w-max items-center gap-12 whitespace-nowrap">
           {[...c.marquee, ...c.marquee, ...c.marquee, ...c.marquee].map((t, i) => (
-            <span key={i} className="flex items-center gap-10 text-6xl font-bold uppercase leading-none sm:text-8xl">
+            <span key={i} className="flex items-center gap-12 text-[clamp(3.5rem,9vw,8rem)] font-semibold leading-none tracking-tight">
               <span className={i % 2 ? "text-white" : "band-outline-light"}>{t}</span>
-              <span className="text-accent">✱</span>
+              <span className="h-3 w-3 rounded-full bg-accent sm:h-4 sm:w-4" />
+            </span>
+          ))}
+        </div>
+        <div className="mq mq-rev mt-6 flex w-max items-center gap-8 whitespace-nowrap text-sm font-semibold uppercase tracking-[0.25em] text-white/45 sm:mt-8 sm:text-base">
+          {Array.from({ length: 8 }, (_, i) => (
+            <span key={i} className="flex items-center gap-8">
+              <span>{d.site.email}</span>
+              <span className="h-1 w-1 rounded-full bg-accent" />
+              <span dir="ltr">{d.site.phone}</span>
+              <span className="h-1 w-1 rounded-full bg-accent" />
+              <span>{d.site.name}</span>
+              <span className="h-1 w-1 rounded-full bg-accent" />
             </span>
           ))}
         </div>

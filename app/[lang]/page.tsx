@@ -79,7 +79,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         </div>
       </section>
 
-      <PinnedScene eyebrow={d.nav.about} title={h.pillarsTitle} steps={h.pillars.map((p) => ({ t: p.title, d: p.text }))} />
+      <PinnedScene eyebrow={d.nav.about} title={h.pillarsTitle} steps={h.pillars.map((p) => ({ t: p.title, d: p.text, points: p.points }))} />
 
       <FourThings
         title={h.fourTitle}

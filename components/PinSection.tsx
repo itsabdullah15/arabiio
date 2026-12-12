@@ -39,7 +39,7 @@ export default function PinSection({ children }: { children: React.ReactNode }) 
   }, []);
   return (
     <div ref={outer} style={{ height: "300vh" }} className="relative">
-      <div className="pin-stage sticky top-0 flex h-dvh flex-col justify-center overflow-hidden">{children}</div>
+      <div className="pin-stage sticky top-0 flex h-dvh flex-col overflow-hidden pb-6 pt-10 sm:pb-8 sm:pt-16"><div className="my-auto">{children}</div></div>
     </div>
   );
 }

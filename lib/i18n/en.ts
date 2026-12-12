@@ -143,9 +143,9 @@ const en = {
     whoP2:
       "We produce high-impact short-form content aligned with your revenue goals, branding, target audience, formats, and languages, including native Arabic.",
     pillars: [
-      { title: "Built around revenue", text: "Every video is aligned with your revenue goals, branding and target audience, not just views." },
-      { title: "Native Arabic + English", text: "Formats and languages that fit your market, including native Arabic." },
-      { title: "Filmmakers + marketers", text: "Technical and creative skill in one team, so what we shoot is made to perform." },
+      { title: "Built around revenue", text: "Every video is aligned with your revenue goals, branding and target audience, not just views.", points: ["Every video starts with your goal, audience and language.", "Planned around where it will be seen and what you want people to do.", "For social clients, results reviewed with you every month."] },
+      { title: "Native Arabic + English", text: "Formats and languages that fit your market, including native Arabic.", points: ["Talent, scripts and captions in both languages.", "Scripts written in Arabic from the start, not translated afterwards.", "On-screen text and layouts built for right-to-left reading."] },
+      { title: "Filmmakers + marketers", text: "Technical and creative skill in one team, so what we shoot is made to perform.", points: ["Planning, shooting, editing and publishing with one team in Dubai.", "You approve the idea, script and shot list before we shoot.", "Final files edited and sized for each platform."] },
     ],
     videosTitle: "Watch our work",
     videosIntro: "A few recent films from our YouTube channel.",

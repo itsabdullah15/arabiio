@@ -64,8 +64,17 @@ export default function FourThings({ title, cards }: { title: string; cards: Car
     if (!o || !r) return;
     const rtl = getComputedStyle(o).direction === "rtl" ? -1 : 1;
     let cur = 0, raf = 0, live = true, over = 0;
+    // Cards enter from the far edge of the screen and the row travels until the last card reaches the opposite edge.
+    let x0 = 0, x1 = 0;
     const measure = () => {
-      over = Math.max(0, r.scrollWidth - document.documentElement.clientWidth);
+      const vw = document.documentElement.clientWidth;
+      r.style.transform = "none";
+      Array.from(r.children).forEach((el) => ((el as HTMLElement).style.transform = ""));
+      const first = r.firstElementChild as HTMLElement, last = r.lastElementChild as HTMLElement;
+      const fb = first.getBoundingClientRect(), lb = last.getBoundingClientRect();
+      if (rtl === 1) { x0 = vw * 0.74 - fb.left; x1 = vw * 0.04 - lb.left; }
+      else { x0 = vw * 0.26 - fb.right; x1 = vw * 0.96 - lb.right; }
+      over = Math.abs(x1 - x0);
       o.style.height = `${over + innerHeight}px`;
     };
     const tick = () => {
@@ -74,7 +83,7 @@ export default function FourThings({ title, cards }: { title: string; cards: Car
       const t = Math.min(1, Math.max(0, -o.getBoundingClientRect().top / span));
       cur += (t - cur) * 0.25;
       if (Math.abs(t - cur) < 0.0005) cur = t;
-      r.style.transform = `translate3d(${-rtl * over * cur}px,0,0)`;
+      r.style.transform = `translate3d(${x0 + (x1 - x0) * cur}px,0,0)`;
       if (bar.current) bar.current.style.transform = `scaleX(${0.04 + 0.96 * cur})`;
       const vw = document.documentElement.clientWidth;
       let best = 0, bd = 1e9;
@@ -103,7 +112,10 @@ export default function FourThings({ title, cards }: { title: string; cards: Car
   return (
     <section className="relative bg-ink text-white">
       <div className="bg-sand pb-20 pt-24 text-ink sm:pb-28 sm:pt-32">
-        <h2 className="mx-auto max-w-5xl px-6 text-center text-[clamp(3rem,10vw,8rem)] font-bold uppercase leading-[0.92] tracking-tight">{title}</h2>
+        <h2 className="mx-auto flex max-w-5xl items-center justify-center gap-5 px-6 text-center sm:gap-8">
+          <span dir="ltr" className="text-[clamp(7rem,24vw,17rem)] font-bold leading-[0.8] tracking-tighter text-red">{title.split(" ")[0]}</span>
+          <span className="max-w-[9ch] text-start text-[clamp(2rem,6.5vw,5rem)] font-medium leading-[1.02] tracking-tight">{title.split(" ").slice(1).join(" ")}</span>
+        </h2>
       </div>
       <div ref={outer} style={{ height: "400vh" }} className="relative">
         <div className="sticky top-0 flex h-dvh flex-col justify-center overflow-hidden">
@@ -114,10 +126,11 @@ export default function FourThings({ title, cards }: { title: string; cards: Car
             {cards.map((c, i) => {
               const t = TONES[i % 4];
               return (
-                <article key={c.title} style={{ willChange: "transform" }} className={`four-card group flex min-h-[32rem] w-[78vw] shrink-0 flex-col items-center rounded-[2rem] px-6 pb-8 pt-9 text-center sm:w-[20rem] ${t.card}`}>
-                  <h3 className="text-3xl font-bold leading-tight">{c.title}</h3>
-                  <p className="mt-3 max-w-[16rem] text-[15px] leading-relaxed opacity-80">{c.text}</p>
-                  <div className="my-auto h-44 w-44 py-6"><Shape i={i % 4} fill={t.fill} hole={t.hole} /></div>
+                <article key={c.title} style={{ willChange: "transform" }} className={`four-card group flex min-h-[min(38rem,calc(100dvh-9.5rem))] w-[84vw] shrink-0 flex-col items-center rounded-[2.25rem] px-8 pb-9 pt-8 text-center sm:w-[25rem] ${t.card}`}>
+                  <p dir="ltr" className="flex w-full items-center gap-3 text-xs font-bold tabular-nums opacity-60"><span>{String(i + 1).padStart(2, "0")}</span><span className="h-px flex-1 bg-current opacity-40" /><span>{String(cards.length).padStart(2, "0")}</span></p>
+                  <h3 className="mt-7 text-[2rem] font-semibold leading-[1.08] tracking-tight sm:text-[2.15rem]">{c.title}</h3>
+                  <p className="mt-4 max-w-[19rem] text-base leading-relaxed opacity-75">{c.text}</p>
+                  <div className="my-auto h-[min(13rem,26vh)] w-[min(13rem,26vh)] py-4"><Shape i={i % 4} fill={t.fill} hole={t.hole} /></div>
                   <Link href={c.href} className={`rounded-full px-7 py-3.5 text-base font-bold transition-colors duration-300 ${t.btn}`}>{c.cta}</Link>
                 </article>
               );
